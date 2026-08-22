@@ -164,4 +164,5 @@ If TG Web Fetcher saves you time, any contribution is deeply appreciated!
 
 You can support development directly via Monero:
 88qDkD6jyStiAj17NDXCcUfa1U2NzppPdQ8Jq36XArSk92rU2Rwsk2nWPy4jSLkX5wQQQK4y7pxVBc7Wicxmec8vKYibtLJ
+
 *Note: Donations are voluntary contributions to support open-source development. They do not represent the purchase of Telegram accounts, data, or guaranteed software features.*
