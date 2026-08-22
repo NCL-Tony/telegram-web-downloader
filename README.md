@@ -46,6 +46,8 @@ Note: No software is completely unhackable. Open-sourcing the code ensures compl
 
 🧩 How It Works
 
+[001.webm](https://github.com/user-attachments/assets/ce7145ee-0185-4f12-a240-a9496b50dedf)
+
 🚀 Quick Start (Installation)
 1. Download or clone this repository to your computer.
 2. Open Chrome and navigate to `chrome://extensions/`.
