@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "TG Web Fetcher",
+  "version": "1.4",
+  "description": "基於底層攔截技術的 Telegram Web K 專用一鍵下載排程工具 (精準過濾頭像版 / 模組拆分版)",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://web.telegram.org/k/*"
+  ],
+  "action": {
+    "default_title": "開啟 TG Web K 並啟用 TG Web Fetcher"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://web.telegram.org/k/*"],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "tgdl-main.js",
+        "tgdl-state.js",
+        "tgdl-url-parser.js",
+        "tgdl-intercept-network.js",
+        "tgdl-intercept-dom.js",
+        "tgdl-intercept-mse.js",
+        "tgdl-download-direct.js",
+        "tgdl-queue-ui.js",
+        "tgdl-capture-flow.js",
+        "tgdl-chat-harvester.js",
+        "tgdl-batch-controller.js"
+      ],
+      "matches": ["*://web.telegram.org/*"]
+    }
+  ]
+}

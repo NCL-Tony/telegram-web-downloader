@@ -1,0 +1,222 @@
+/* 右側下載排程面板 */
+#tg-dl-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    min-width: 220px;
+    max-width: 750px;
+    height: 100vh;
+    background-color: #1e1e1e;
+    color: #ffffff;
+    z-index: 999999;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* 拖曳調整寬度邊條 */
+#tg-dl-resizer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    cursor: ew-resize;
+    background-color: transparent;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+#tg-dl-resizer:hover,
+#tg-dl-resizer.resizing {
+    background-color: #0088cc;
+}
+
+/* -----------------------------------------------------------------------
+   提醒事項區塊：固定高度、內容超出就用捲動，不會把整個側欄撐爆。
+   用偏黃色底色跟其他區塊區分開，是「請注意」而不是操作項目。
+----------------------------------------------------------------------- */
+#tg-dl-notice {
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 10px 12px;
+    background-color: #3a2f0f;
+    color: #ffe08a;
+    font-size: 11px;
+    line-height: 1.7;
+    border-bottom: 1px solid #111;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+#tg-dl-notice-title {
+    font-weight: bold;
+    color: #ffd24d;
+    margin-bottom: 4px;
+}
+#tg-dl-notice ul {
+    margin: 0;
+    padding-left: 16px;
+}
+#tg-dl-notice li {
+    margin-bottom: 3px;
+}
+/* 內容超出可視範圍時的視覺提示，純 CSS 判斷不了是否真的溢出，所以固定
+   顯示這行小字，提醒使用者這個區塊本身可以滑動查看更多。 */
+#tg-dl-notice-scroll-hint {
+    text-align: center;
+    color: #b8a869;
+    font-size: 10px;
+    margin-top: 4px;
+    font-style: italic;
+}
+/* 讓捲動軸細一點、不要太搶眼（webkit 系瀏覽器） */
+#tg-dl-notice::-webkit-scrollbar {
+    width: 6px;
+}
+#tg-dl-notice::-webkit-scrollbar-thumb {
+    background-color: #6b5b1f;
+    border-radius: 3px;
+}
+
+#tg-dl-sidebar-header {
+    padding: 15px;
+    background-color: #2b5278;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+#tg-dl-queue-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+/* 佇列項目 */
+.dl-item {
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid #444;
+}
+.dl-item.active { border-left-color: #0088cc; }
+.dl-item.done { border-left-color: #28a745; }
+.dl-item.error { border-left-color: #dc3545; }
+
+.dl-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.dl-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+    font-weight: 500;
+}
+
+.dl-progress-bg {
+    width: 100%;
+    height: 8px;
+    background-color: #444;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.dl-progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #0088cc;
+    transition: width 0.2s;
+}
+
+.dl-stats {
+    font-size: 11px;
+    color: #aaa;
+    display: flex;
+    justify-content: space-between;
+}
+
+.dl-error-text {
+    color: #ff6b6b;
+    font-size: 11px;
+    margin-top: 6px;
+    word-break: break-all;
+}
+
+.dl-stop-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-size: 11px;
+}
+.dl-stop-btn:hover { background-color: #c82333; }
+
+/* -----------------------------------------------------------------------
+   批次下載起始勾選點：每則訊息旁邊的小方框
+   放在訊息右上角，跟相簿的逐張勾選框（左上角，見 tgdl-main.js 內嵌樣式）
+   刻意分開位置，避免疊在一起搞混。用綠色系跟下載按鈕的藍色系區分開，
+   一眼就能看出「這是定位用的，不是下載用的」。
+----------------------------------------------------------------------- */
+.tg-dl-start-check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 2px solid #6bd98a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    z-index: 6;
+    transition: background 0.15s, border-color 0.15s;
+}
+.tg-dl-start-check:hover {
+    border-color: #8fe6a8;
+}
+.tg-dl-start-check-checked {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+/* 聊天室內的下載按鈕 */
+.tg-dl-msg-btn {
+    display: block;
+    width: calc(100% - 16px);
+    margin: 6px 8px;
+    padding: 6px;
+    background-color: #0088cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+    transition: background 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.tg-dl-msg-btn:hover { background-color: #006699; }
