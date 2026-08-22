@@ -1,4 +1,4 @@
-TG Web Fetcher
+TG Web Fetcher 🚀
 A privacy-focused Chrome Extension for downloading photos, videos, and media directly from Telegram Web K.
 
 Developer: NCL-Tony
